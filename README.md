@@ -1,148 +1,25 @@
-# 🏋️ Exercise Planner
+# Exercise Planner 🏋️
 
-AI-powered personalized exercise schedule generator based on user parameters: intensity, duration, equipment, and fitness goals.
+**Perfect workouts in 20 or 30 minutes — no more, no less.**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sajin8-dot/Exercise-Planner)
+Exercise Planner is a smart workout generator that creates perfectly timed exercise routines based on your available time, equipment, and fitness level. Unlike generic workout apps, our time-bucket algorithm ensures your workout fits exactly into your schedule.
 
 ## ✨ Features
 
-- 🎯 **Goal-Oriented Planning** - Customize for weight loss, muscle gain, strength, endurance, flexibility, and more
-- ⚙️ **Equipment-Adaptive** - Works with any setup from bodyweight-only to full gym
-- 📊 **Multiple Intensity Levels** - Beginner to elite athlete programs
-- 🧠 **AI-Ready Architecture** - Designed for integration with LLMs for intelligent exercise selection
-- 📱 **Responsive Design** - Mobile-first UI with Tailwind CSS
-- 🚀 **Vercel-Optimized** - Zero-config deployment with Next.js
+- **⏱️ Time-Bucket Algorithm**: Workouts precisely fit 20 or 30-minute durations
+- **🎯 Smart Exercise Selection**: Intelligent mixing and matching for variety and effectiveness
+- **⚙️ Equipment Adaptive**: Works with bodyweight, dumbbells, resistance bands, or full gym
+- **📊 Fitness Level Support**: Beginner, intermediate, and advanced options
+- **💪 Focus Area Targeting**: Optional muscle group prioritization
+- **🔄 Endless Variety**: Regenerate for fresh routines every time
 
-## 🏗️ Architecture
-
-### Tech Stack
-
-- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Validation**: [Zod](https://zod.dev/) for runtime type safety
-- **Deployment**: [Vercel](https://vercel.com/)
-
-### Project Structure
-
-```
-Exercise-Planner/
-├── app/                          # Next.js App Router
-│   ├── layout.tsx               # Root layout
-│   └── page.tsx                 # Landing page
-├── lib/                         # Core business logic
-│   ├── schemas/
-│   │   └── exercise-params.ts   # Zod schema for input validation
-│   ├── types.ts                 # TypeScript type definitions
-│   └── exercise-generator.ts    # Core workout generation logic
-├── components/                  # React components (add as needed)
-├── public/                      # Static assets
-└── package.json                 # Dependencies
-```
-
-## 📋 Parameter Schema
-
-The app accepts the following parameters for generating workout plans:
-
-### Core Parameters
-
-```typescript
-{
-  intensity: 'beginner' | 'intermediate' | 'advanced' | 'elite',
-  duration: number,              // 10-180 minutes
-  durationUnit: 'minutes' | 'hours',
-  frequency: 'daily' | 'three_times_week' | 'four_times_week' | 'five_times_week' | 'six_times_week',
-  equipment: Array<Equipment>,   // Available equipment
-  goals: Array<FitnessGoal>,     // 1-3 primary goals
-}
-```
-
-### Equipment Options
-
-- `none` - Bodyweight only
-- `dumbbells`
-- `barbell`
-- `kettlebell`
-- `resistance_bands`
-- `pull_up_bar`
-- `bench`
-- `full_gym`
-- `home_gym`
-
-### Fitness Goals
-
-- `weight_loss`
-- `muscle_gain`
-- `strength`
-- `endurance`
-- `flexibility`
-- `general_fitness`
-- `athletic_performance`
-- `rehabilitation`
-
-### Optional Parameters
-
-```typescript
-{
-  preferences: {
-    avoidExercises: string[],      // Exercises to exclude
-    focusAreas: string[],          // Body areas to emphasize
-    includeWarmup: boolean,        // Default: true
-    includeCooldown: boolean,      // Default: true
-    restDayPreference: string[],   // Preferred rest days
-  },
-  constraints: {
-    injuries: string[],            // Current injuries/limitations
-    experienceYears: number,       // Training experience
-    age: number,                   // User age
-  }
-}
-```
-
-### Example Usage
-
-```typescript
-import { generateExercisePlan } from '@/lib/exercise-generator';
-import { ExercisePlannerParamsSchema } from '@/lib/schemas/exercise-params';
-
-const params = {
-  intensity: 'intermediate',
-  duration: 45,
-  durationUnit: 'minutes',
-  frequency: 'four_times_week',
-  equipment: ['dumbbells', 'resistance_bands'],
-  goals: ['muscle_gain', 'strength'],
-  preferences: {
-    focusAreas: ['chest', 'arms', 'back'],
-    includeWarmup: true,
-    includeCooldown: true,
-  },
-};
-
-// Validate input
-const validation = ExercisePlannerParamsSchema.safeParse(params);
-if (!validation.success) {
-  console.error('Invalid parameters:', validation.error);
-  return;
-}
-
-// Generate plan
-const plan = await generateExercisePlan(validation.data);
-console.log('Generated plan:', plan);
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
+## 🚀 Quick Start
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/sajin8-dot/Exercise-Planner.git
+git clone https://github.com/yourusername/Exercise-Planner.git
 cd Exercise-Planner
 
 # Install dependencies
@@ -152,109 +29,188 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) to start planning workouts!
 
-### Deploy to Vercel
-
-1. Push this repository to GitHub
-2. Import the project in [Vercel](https://vercel.com/new)
-3. Deploy with zero configuration
-
-Or use the Vercel CLI:
+### Production Build
 
 ```bash
-npm install -g vercel
-vercel
+npm run build
+npm start
 ```
 
-## 🧩 AI Integration
+## 🎯 How It Works
 
-The current implementation includes placeholder logic in `lib/exercise-generator.ts`. To enable AI-powered exercise selection:
+1. **Choose Duration**: Select 20 or 30 minutes based on your schedule
+2. **Set Fitness Level**: Beginner, Intermediate, or Advanced
+3. **Pick Equipment**: From bodyweight to full gym access
+4. **Optional Focus Areas**: Target specific muscle groups
+5. **Generate**: Get a perfectly timed workout with warmup, main exercises, and cooldown
 
-### Option 1: OpenAI/Anthropic API
+### The Time-Bucket Algorithm
+
+The core innovation of Exercise Planner is our **time-bucket optimization algorithm**:
+
+- Each exercise in our database has a precise duration estimate (including sets, reps, and rest)
+- The algorithm uses a knapsack-style approach to select exercises that fit perfectly into your time limit
+- Prioritizes variety: different muscle groups and exercise categories
+- Respects focus areas while maintaining workout balance
+- Ensures warmup and cooldown are included (configurable)
+
+**Result**: Every workout is exactly 20 or 30 minutes — no guesswork, no rushed finishes.
+
+## 📁 Project Structure
+
+```
+Exercise-Planner/
+├── app/
+│   ├── page.tsx              # Main landing page
+│   ├── layout.tsx            # App layout
+│   └── globals.css           # Global styles
+├── components/
+│   └── WorkoutBuilder.tsx    # Interactive workout form
+├── lib/
+│   ├── exercise-database.ts        # Exercise library with durations
+│   ├── time-bucket-generator.ts    # Core time-bucket algorithm
+│   ├── exercise-generator.ts       # Workout plan generator
+│   ├── types.ts                    # TypeScript types
+│   └── schemas/
+│       └── exercise-params.ts      # Zod validation schemas
+└── public/
+```
+
+## 🧠 Technology Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Validation**: [Zod](https://zod.dev/)
+- **Runtime**: React Server Components + Client Components
+
+## 📊 Exercise Database
+
+Our curated exercise database includes:
+
+- **Warmup exercises**: Dynamic stretching, jumping jacks (3-5 min)
+- **Bodyweight**: Push-ups, squats, planks, lunges (3-5 min each)
+- **Dumbbell**: Chest press, rows, squats, shoulder press (4-6 min each)
+- **Resistance Bands**: Press, rows, squats (3-5 min each)
+- **Cardio**: Burpees, high knees, mountain climbers (3-10 min)
+- **Cooldown**: Static stretching, yoga flow (5 min)
+
+Each exercise includes:
+- Duration estimate (with sets, reps, rest)
+- Muscle groups targeted
+- Equipment required
+- Difficulty level
+- Form instructions
+
+## 🛠️ Development
+
+### Adding New Exercises
+
+Edit `lib/exercise-database.ts`:
 
 ```typescript
-import OpenAI from 'openai';
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-async function generateWithAI(params: ExercisePlannerParams) {
-  const prompt = `Generate a ${params.duration}-minute workout plan for someone with ${params.intensity} fitness level...`;
-  
-  const completion = await openai.chat.completions.create({
-    model: 'gpt-4',
-    messages: [{ role: 'user', content: prompt }],
-  });
-  
-  return completion.choices[0].message.content;
+{
+  id: 'unique-id',
+  name: 'Exercise Name',
+  category: 'strength', // or 'cardio', 'flexibility', 'warmup', 'cooldown'
+  equipment: ['dumbbells'],
+  difficulty: 'intermediate',
+  muscleGroups: ['chest', 'triceps'],
+  durationMinutes: 5, // Total time including rest
+  sets: 3,
+  reps: '8-12',
+  restSeconds: 90,
+  description: 'How to perform the exercise',
 }
 ```
 
-### Option 2: Local LLM (Ollama)
+### Customizing Time Presets
+
+Edit `lib/time-bucket-generator.ts`:
 
 ```typescript
-async function generateWithOllama(params: ExercisePlannerParams) {
-  const response = await fetch('http://localhost:11434/api/generate', {
-    method: 'POST',
-    body: JSON.stringify({
-      model: 'llama2',
-      prompt: `Create a workout plan...`,
-    }),
-  });
-  
-  return response.json();
-}
+export const TIME_BUCKET_PRESETS = {
+  quick15: {
+    targetMinutes: 15,
+    includeWarmup: false,
+    includeCooldown: false,
+  },
+  // Add your own...
+};
 ```
 
-### Option 3: Rule-Based Logic
+## 🚀 Deployment
 
-For an MVP without AI costs, implement rule-based exercise selection using exercise databases and logic in `exercise-generator.ts`.
+### Vercel (Recommended)
 
-## 🗺️ Roadmap
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-- [ ] **Phase 1: MVP**
-  - [x] Project structure and schema
-  - [x] Basic UI landing page
-  - [ ] Exercise database
-  - [ ] Rule-based workout generation
-  - [ ] Interactive form builder
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Deploy with one click
 
-- [ ] **Phase 2: AI Integration**
-  - [ ] LLM-powered exercise selection
-  - [ ] Intelligent progression planning
-  - [ ] Natural language input processing
+### Docker
 
-- [ ] **Phase 3: User Features**
-  - [ ] User authentication
-  - [ ] Save and track workouts
-  - [ ] Progress analytics
-  - [ ] Exercise video library
+```bash
+docker build -t exercise-planner .
+docker run -p 3000:3000 exercise-planner
+```
 
-- [ ] **Phase 4: Mobile**
-  - [ ] React Native app
-  - [ ] Workout timer
-  - [ ] Offline mode
+### Traditional Hosting
+
+```bash
+npm run build
+# Upload .next/ folder to your hosting provider
+```
+
+## 🎨 Customization
+
+- **Styling**: Modify `app/globals.css` and Tailwind classes
+- **Branding**: Update text, colors, and icons in components
+- **Exercise Library**: Extend `lib/exercise-database.ts`
+- **Algorithm**: Tune `lib/time-bucket-generator.ts` for different priorities
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions welcome! Please:
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+## 📝 License
 
-This project is licensed under the MIT License.
+MIT License - feel free to use this project for personal or commercial purposes.
 
-## 👤 Author
+## 🌟 Roadmap
 
-**sajin8-dot**
+- [ ] User accounts and saved workouts
+- [ ] Progress tracking and analytics
+- [ ] Video demonstrations for exercises
+- [ ] Mobile app (React Native)
+- [ ] AI-powered exercise recommendations
+- [ ] Integration with fitness trackers
+- [ ] Custom exercise library import
+- [ ] Social features (share workouts)
 
-- GitHub: [@sajin8-dot](https://github.com/sajin8-dot)
+## 💡 Inspiration
+
+Built to solve a real problem: **I have exactly 20 minutes to work out. What should I do?**
+
+Generic workout apps give you 45-minute routines you need to cut short, or "quick workouts" that don't use your time efficiently. Exercise Planner solves this with precision time-bucket scheduling.
+
+Perfect for:
+- Busy professionals
+- Parents with limited time
+- Anyone who values efficiency
+- Fitness beginners who need structure
 
 ---
 
-Built with ❤️ using Next.js and TypeScript
+**Built with ❤️ for efficient fitness**
+
+Questions? Open an issue or reach out!

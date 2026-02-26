@@ -1,84 +1,76 @@
-import Link from 'next/link';
+import WorkoutBuilder from '@/components/WorkoutBuilder';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
       <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Exercise Planner
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            AI-powered personalized exercise schedules based on your goals, equipment, and fitness level
+            Generate perfect workouts that fit your time — exactly 20 or 30 minutes
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+        <WorkoutBuilder />
+
+        <div className="mt-16 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <FeatureCard
+            icon="⏱️"
+            title="Perfect Timing"
+            description="Workouts precisely fit into 20 or 30-minute time buckets — no guesswork"
+          />
           <FeatureCard
             icon="🎯"
-            title="Goal-Oriented"
-            description="Weight loss, muscle gain, strength, endurance - we customize for your specific goals"
+            title="Smart Mixing"
+            description="Intelligent algorithm selects and combines exercises for optimal variety and results"
           />
           <FeatureCard
             icon="⚙️"
-            title="Equipment-Adaptive"
-            description="Works with what you have - from no equipment to full gym setups"
-          />
-          <FeatureCard
-            icon="📊"
-            title="Science-Backed"
-            description="Progressive overload, proper recovery, and evidence-based training principles"
+            title="Your Equipment"
+            description="Works with what you have — bodyweight, dumbbells, bands, or full gym"
           />
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
+        <div className="mt-16 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
             How It Works
           </h2>
-          <div className="space-y-6">
-            <Step
-              number={1}
-              title="Define Your Parameters"
-              description="Tell us your fitness level, available time, equipment, and goals"
-            />
-            <Step
-              number={2}
-              title="Generate Your Plan"
-              description="Our AI creates a personalized workout schedule optimized for your needs"
-            />
-            <Step
-              number={3}
-              title="Track & Progress"
-              description="Follow your plan, track your progress, and adjust as you improve"
-            />
+          <div className="space-y-4 text-gray-600 dark:text-gray-300">
+            <p>
+              <strong className="text-gray-900 dark:text-white">1. Choose Your Duration:</strong> Select either 20 or 30 minutes based on your schedule.
+            </p>
+            <p>
+              <strong className="text-gray-900 dark:text-white">2. Set Your Level:</strong> Tell us if you're a beginner, intermediate, or advanced athlete.
+            </p>
+            <p>
+              <strong className="text-gray-900 dark:text-white">3. Pick Equipment:</strong> Select what equipment you have access to.
+            </p>
+            <p>
+              <strong className="text-gray-900 dark:text-white">4. Get Your Workout:</strong> Our smart algorithm generates a perfectly timed routine with warmup, main exercises, and cooldown.
+            </p>
           </div>
 
-          <div className="mt-8 p-6 bg-blue-50 dark:bg-gray-700 rounded-xl">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              🚀 Coming Soon
+          <div className="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+              🎯 The Time-Bucket Advantage
             </h3>
-            <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1">
-              <li>Interactive workout form builder</li>
-              <li>AI-powered exercise selection</li>
-              <li>Video demonstrations and form guides</li>
-              <li>Progress tracking and analytics</li>
-              <li>Mobile app integration</li>
-            </ul>
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link 
-              href="https://github.com/sajin8-dot/Exercise-Planner"
-              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-lg transition"
-            >
-              View on GitHub
-            </Link>
+            <p className="text-sm text-gray-700 dark:text-gray-300">
+              Unlike generic workout apps, Exercise Planner uses a sophisticated "time-bucket" algorithm 
+              that mixes and matches exercises from our database to fit <em>perfectly</em> into your chosen 
+              duration. No more rushed finishes or awkward gaps — every minute is optimized.
+            </p>
           </div>
         </div>
 
-        <div className="mt-16 text-center text-gray-600 dark:text-gray-400">
-          <p className="mb-2">Built with Next.js • TypeScript • Tailwind CSS</p>
-          <p className="text-sm">Ready for Vercel deployment 🚀</p>
+        <div className="mt-12 text-center">
+          <p className="text-gray-600 dark:text-gray-400 text-sm">
+            Built with Next.js • TypeScript • Tailwind CSS
+          </p>
+          <p className="text-gray-500 dark:text-gray-500 text-xs mt-2">
+            Open source and ready to deploy 🚀
+          </p>
         </div>
       </div>
     </div>
@@ -91,20 +83,6 @@ function FeatureCard({ icon, title, description }: { icon: string; title: string
       <div className="text-4xl mb-4">{icon}</div>
       <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{title}</h3>
       <p className="text-gray-600 dark:text-gray-300">{description}</p>
-    </div>
-  );
-}
-
-function Step({ number, title, description }: { number: number; title: string; description: string }) {
-  return (
-    <div className="flex items-start">
-      <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
-        {number}
-      </div>
-      <div>
-        <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">{title}</h4>
-        <p className="text-gray-600 dark:text-gray-300">{description}</p>
-      </div>
     </div>
   );
 }

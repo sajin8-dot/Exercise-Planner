@@ -1,24 +1,19 @@
 /**
  * Exercise Schedule Generator
- * Core logic for generating personalized workout plans
+ * Core logic for generating personalized workout plans with time-bucket optimization
  */
 
 import type { ExercisePlannerParams } from './schemas/exercise-params';
 import type { GeneratedPlan, ExerciseSchedule, WorkoutDay, Exercise } from './types';
+import { generateTimeBucketWorkout } from './time-bucket-generator';
 
 /**
  * Main function to generate an exercise plan
- * This is a placeholder - integrate with AI/LLM for intelligent generation
+ * Uses time-bucket algorithm to fit workouts perfectly into user's time constraints
  */
 export async function generateExercisePlan(
   params: ExercisePlannerParams
 ): Promise<GeneratedPlan> {
-  // TODO: Replace with actual AI-powered generation logic
-  // Options:
-  // 1. Call OpenAI/Anthropic API with structured prompt
-  // 2. Use local LLM via Ollama
-  // 3. Rule-based generation for MVP
-  
   const schedule = buildSchedule(params);
   
   return {
@@ -66,58 +61,22 @@ function buildSchedule(params: ExercisePlannerParams): ExerciseSchedule {
 }
 
 /**
- * Generate exercises for a specific day
- * Placeholder implementation - replace with AI logic
+ * Generate exercises for a specific day using time-bucket optimization
  */
 function generateExercisesForDay(
   dayNumber: number,
   params: ExercisePlannerParams
 ): Exercise[] {
-  const exercises: Exercise[] = [];
-  
-  // Warmup
-  if (params.preferences?.includeWarmup) {
-    exercises.push({
-      id: `warmup-${dayNumber}`,
-      name: 'Dynamic Stretching',
-      category: 'warmup',
-      equipment: ['none'],
-      difficulty: 'beginner',
-      muscleGroups: ['full_body'],
-      description: '5-10 minutes of dynamic stretches',
-      reps: '5-10 minutes',
-    });
-  }
-  
-  // Main exercises (placeholder - needs AI generation)
-  exercises.push({
-    id: `exercise-${dayNumber}-1`,
-    name: 'Compound Movement',
-    category: 'strength',
+  const result = generateTimeBucketWorkout({
+    targetMinutes: params.duration,
     equipment: params.equipment,
     difficulty: params.intensity,
-    muscleGroups: ['full_body'],
-    sets: 3,
-    reps: '8-12',
-    restSeconds: 90,
-    notes: 'Replace with AI-generated exercise selection',
+    includeWarmup: params.preferences?.includeWarmup ?? true,
+    includeCooldown: params.preferences?.includeCooldown ?? true,
+    focusAreas: params.preferences?.focusAreas,
   });
   
-  // Cooldown
-  if (params.preferences?.includeCooldown) {
-    exercises.push({
-      id: `cooldown-${dayNumber}`,
-      name: 'Static Stretching',
-      category: 'cooldown',
-      equipment: ['none'],
-      difficulty: 'beginner',
-      muscleGroups: ['full_body'],
-      description: '5-10 minutes of static stretches',
-      reps: '5-10 minutes',
-    });
-  }
-  
-  return exercises;
+  return result.exercises;
 }
 
 /**
